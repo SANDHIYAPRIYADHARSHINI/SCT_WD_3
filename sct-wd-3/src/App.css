@@ -1,0 +1,140 @@
+/* App.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0a0a12;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(255, 0, 128, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(0, 220, 255, 0.06) 0%, transparent 60%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+/* ── Title ── */
+.game-container::before {
+  content: "TIC TAC TOE";
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  color: transparent;
+  background: linear-gradient(90deg, #ff0080, #00dcff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.85;
+}
+
+/* ── Status bar ── */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: #8888aa;
+}
+
+.status span.x-turn { color: #ff0080; text-shadow: 0 0 8px #ff0080; }
+.status span.o-turn { color: #00dcff; text-shadow: 0 0 8px #00dcff; }
+
+.status button {
+  background: transparent;
+  border: 1px solid #333355;
+  color: #666688;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  letter-spacing: 0.05em;
+}
+
+.status button:hover {
+  border-color: #ff0080;
+  color: #ff0080;
+}
+
+/* ── Board ── */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+
+  /* neon grid lines — the signature element */
+  border: 1px solid transparent;
+  gap: 2px;
+  background: linear-gradient(#1a1a2e, #1a1a2e) padding-box,
+              linear-gradient(135deg, #ff0080, #7b00ff, #00dcff) border-box;
+  border-radius: 4px;
+  box-shadow:
+    0 0 30px rgba(255, 0, 128, 0.15),
+    0 0 60px rgba(0, 220, 255, 0.1);
+}
+
+/* ── Cells ── */
+.cell {
+  background-color: #0f0f1a;
+  border: none;
+  font-family: 'Orbitron', monospace;
+  font-size: 2.4rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell:hover:not(:disabled) {
+  background-color: #16162a;
+}
+
+.cell:active {
+  transform: scale(0.92);
+}
+
+/* X — hot pink glow */
+.cell.x {
+  color: #ff0080;
+  text-shadow:
+    0 0 8px #ff0080,
+    0 0 20px rgba(255, 0, 128, 0.5);
+}
+
+/* O — cyan glow */
+.cell.o {
+  color: #00dcff;
+  text-shadow:
+    0 0 8px #00dcff,
+    0 0 20px rgba(0, 220, 255, 0.5);
+}
+
+/* winning cells pulse */
+.cell.winner {
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { background-color: #0f0f1a; }
+  to   { background-color: #1e1e3a; }
+}
