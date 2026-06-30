@@ -1,16 +1,27 @@
-# React + Vite
+# Tic-Tac-Toe Web App (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
+An interactive two-player Tic-Tac-Toe game built with React, as part of the SkillCraft Technology web development internship (Task 3). Players take turns marking the grid, with the game automatically detecting wins, draws, and managing turn state.
 
-Currently, two official plugins are available:
+## Features
+- Click-based gameplay for X and O turns
+- Real-time game state tracking using React state
+- Automatic detection of winning rows, columns, and diagonals
+- Draw detection when the board fills with no winner
+- Winner display
+- Reset Game button to start a new round
+- Dark, neon-accented UI
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technologies Used
+- React (useState hook)
+- Vite
+- CSS3
 
-## React Compiler
+## How to Run
+1. Clone this repository: `git clone <repo-link>`
+2. Install dependencies: `npm install`
+3. Start the dev server: `npm run dev`
+4. Open the local URL shown in your terminal (e.g. `http://localhost:5173`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Author
+Sandhiya — SkillCraft Technology Web Development Intern
